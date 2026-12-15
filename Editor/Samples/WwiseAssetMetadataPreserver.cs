@@ -77,14 +77,8 @@ namespace AK.Wwise.Unity.WwiseAddressables
 			}
 		}
 
-		[UnityEditor.MenuItem("Assets/Wwise/Addressables/Preserve addressable asset metadata", true)]
-		public static bool ValidatePreserveAllWwiseAssetMetadata()
-		{
-			return AkAddressablesEditorSettings.Instance.UseSampleMetadataPreserver;
-		}
-
 		//Create the necessary subfolders and the metadata asset
-		public static void CreateMetadataAsset(string assetPath, HashSet<string> assetLabels, string groupName)
+		public static void CreateMetadataAsset(string assetPath, ISet<string> assetLabels, string groupName)
 		{
 			string soundbankPath = assetPath.Replace(AkAssetUtilities.GetSoundbanksPath(), "");
 			var splitBankPath = soundbankPath.Split('/');
