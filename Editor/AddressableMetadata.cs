@@ -40,7 +40,7 @@ namespace AK.Wwise.Unity.WwiseAddressables
 
 		public bool IsDifferent(AddressableMetadata other)
 		{
-			return other.groupName != groupName || other.labels != labels;
+			return other.groupName != groupName || !new HashSet<string>(other.labels).SetEquals(labels);
 		}
 	}
 }
